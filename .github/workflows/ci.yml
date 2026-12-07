@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26", "1.27"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Each nested module adds its own steps here.
+      - name: gofmt
+        run: |
+          files=$(scripts/go.sh ${{ matrix.go }} . gofmt -l .)
+          echo "$files"
+          test -z "$files"
+      - name: vet
+        run: scripts/go.sh ${{ matrix.go }} . vet ./...
+      - name: test
+        run: scripts/go.sh ${{ matrix.go }} . test ./...
+      - name: race
+        run: scripts/go.sh ${{ matrix.go }} . test -race ./...
+      - name: lint
+        run: scripts/go.sh ${{ matrix.go }} . run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
+      - name: govulncheck
+        run: scripts/go.sh ${{ matrix.go }} . run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: vet compattest
+        run: scripts/go.sh ${{ matrix.go }} compattest vet ./...
+      - name: test compattest
+        run: scripts/go.sh ${{ matrix.go }} compattest test ./...
+      - name: race compattest
+        run: scripts/go.sh ${{ matrix.go }} compattest test -race ./...
+      - name: lint compattest
+        run: scripts/go.sh ${{ matrix.go }} compattest run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
+      - name: govulncheck compattest
+        run: scripts/go.sh ${{ matrix.go }} compattest run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      # dbtest needs database servers, so it runs through its compose file.
+      - name: vet, test and race dbtest
+        env:
+          GO_VERSION: ${{ matrix.go }}
+        run: |
+          UID_GID="$(id -u):$(id -g)"
+          export UID_GID
+          docker compose -f dbtest/compose.yaml run --rm go sh -c 'go vet ./... && go test ./... && go test -race ./...'
+      - name: lint dbtest
+        run: scripts/go.sh ${{ matrix.go }} dbtest run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
+      - name: govulncheck dbtest
+        run: scripts/go.sh ${{ matrix.go }} dbtest run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...

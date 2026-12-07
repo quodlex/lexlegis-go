@@ -1,0 +1,23 @@
+# Draft for the host trial (unit 08.0). Not verified on any host.
+# Copy to .github/workflows/laws.yml in the trial repository.
+name: laws
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  laws:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      # Placeholder for "go tool lexlegis". Add the file laws/fail to make the job fail.
+      - run: test ! -e laws/fail
