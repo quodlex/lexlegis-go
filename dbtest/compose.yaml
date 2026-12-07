@@ -1,0 +1,44 @@
+# Database servers and a Go container on one private network. No published port.
+# The passwords are throwaway values.
+#
+#   export GO_VERSION=1.26 UID_GID="$(id -u):$(id -g)"
+#   docker compose -f dbtest/compose.yaml run --rm go go test ./...
+#   docker compose -f dbtest/compose.yaml down -v   # with the same variables
+services:
+  go:
+    image: golang:${GO_VERSION:-1.26}
+    user: ${UID_GID:?set UID_GID to a user that is not root}
+    cpus: 2
+    init: true
+    environment:
+      GOTOOLCHAIN: local
+      HOME: /tmp
+      GOCACHE: /tmp/go-build
+    volumes:
+      - ..:/src
+    working_dir: /src/dbtest
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+  postgres:
+    image: postgres:18.7
+    cpus: 2
+    environment:
+      POSTGRES_PASSWORD: pw
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      retries: 60
+  mysql:
+    image: mysql:8.4.13
+    cpus: 2
+    environment:
+      MYSQL_ROOT_PASSWORD: pw
+      MYSQL_DATABASE: t
+    healthcheck:
+      # TCP, so that the temporary server of the first start does not count.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ppw"]
+      interval: 2s
+      retries: 90

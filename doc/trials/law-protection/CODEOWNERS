@@ -1,0 +1,10 @@
+# Draft for the host trial (unit 08.0). Not verified on any host.
+# Add these lines at the end of .github/CODEOWNERS. A later matching line wins.
+# Replace @your-org/law-approvers with people who have write access.
+/laws/        @your-org/law-approvers
+/go.mod       @your-org/law-approvers
+/go.sum       @your-org/law-approvers
+/go.work      @your-org/law-approvers
+/go.work.sum  @your-org/law-approvers
+/.github/     @your-org/law-approvers
+/vendor/      @your-org/law-approvers

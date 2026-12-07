@@ -1,0 +1,57 @@
+version: "2"
+run:
+  tests: true
+linters:
+  default: all
+  disable:
+    - cyclop          # duplicates gocyclo and gocognit, which stay on
+    - depguard        # no dependency policy to enforce yet
+    - exhaustruct     # requires every struct field to be set
+    - exhaustruct_v5  # same rule as exhaustruct, in the v5 linter set
+    - ireturn         # the public API returns interfaces on purpose
+    - gomodguard      # deprecated; gomodguard_v2 replaces it and stays on
+    - lll             # line length is style only
+    - nlreturn        # style only
+    - noinlineerr     # style only
+    - nonamedreturns  # style only
+    - tagliatelle     # no JSON naming rule decided
+    - testpackage     # tests need package access
+    - paralleltest    # laws and fixtures share process state
+    - varnamelen      # style only
+    - wsl             # style only
+    - wsl_v5          # style only
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - err113    # tests may build ad hoc errors
+          - goconst   # repeated literals in tests are clearer
+          - mnd       # magic numbers in tests are test data
+      - path: _test\.go
+        linters:
+          - govet
+        text: "fieldalignment" # test tables list fields in reading order; memory layout does not matter in tests
+  settings:
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+    govet:
+      enable-all: true
+    gomoddirectives:
+      replace-local: true # the nested modules test the module next to them
+    gocyclo:
+      min-complexity: 15
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+formatters:
+  enable:
+    - gofmt
+    - goimports
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

@@ -1,0 +1,16 @@
+module github.com/quodlex/lexlegis-go/compattest
+
+go 1.26
+
+require (
+	github.com/quodlex/lexlegis-go v0.0.0
+	github.com/stretchr/testify v1.12.1
+	gotest.tools/v3 v3.5.2
+)
+
+require (
+	github.com/google/go-cmp v0.5.9 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+)
+
+replace github.com/quodlex/lexlegis-go => ../
