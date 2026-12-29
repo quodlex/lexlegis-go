@@ -4,7 +4,7 @@ lexlegis is a Go module that searches for a sequence of calls that breaks a rule
 
 **A pass is not proof.** It means only that the search found no failure.
 
-The module has no release yet, so the installation command works only with a `replace` line ([`install.md`](doc/guide/install.md)). It uses the [MIT licence](LICENSE). It needs Go 1.26 or later.
+The latest release installs with the command below ([`install.md`](doc/guide/install.md)). It uses the [MIT licence](LICENSE). It needs Go 1.26 or later.
 
 ## Installation
 
