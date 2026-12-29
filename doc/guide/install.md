@@ -1,6 +1,6 @@
 # Install lexlegis and get a first result
 
-These steps start from an empty module. You need Go 1.26 or later. Step 2 installs the latest release. To pin one, use `go get -tool github.com/quodlex/lexlegis-go/cmd/lexlegis@v0.1.0`.
+These steps start from an empty module. You need Go 1.26 or later. Step 2 installs the latest release. To pin one, use `go get -tool github.com/quodlex/lexlegis-go/cmd/lexlegis@v1.0.0`.
 
 ## 1. Make a module
 

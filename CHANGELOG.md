@@ -4,7 +4,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-29
+## [1.0.0] - 2026-12-29
 
 ### Added
 
@@ -15,5 +15,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - The `sqlreset` adapter for `database/sql`
 - Guides for installation, laws, reset, replay, reports, the database adapter and law protection
 
-[Unreleased]: https://github.com/quodlex/lexlegis-go/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/quodlex/lexlegis-go/releases/tag/v0.1.0
+[Unreleased]: https://github.com/quodlex/lexlegis-go/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/quodlex/lexlegis-go/releases/tag/v1.0.0
