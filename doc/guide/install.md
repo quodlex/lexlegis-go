@@ -1,6 +1,6 @@
 # Install lexlegis and get a first result
 
-These steps start from an empty module. You need Go 1.26 or later. The module has no release yet, so step 2 works only after the first release or with a `replace` line that points to a copy of the repository. To add that line, run `go mod edit -replace=github.com/quodlex/lexlegis-go=<path to the copy>` after step 1.
+These steps start from an empty module. You need Go 1.26 or later. Step 2 installs the latest release. To pin one, use `go get -tool github.com/quodlex/lexlegis-go/cmd/lexlegis@v0.1.0`.
 
 ## 1. Make a module
 

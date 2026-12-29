@@ -76,7 +76,8 @@ func run[L lexlegis.Law](t *testing.T, wrap func(recording) L) {
 	var calls []string
 	lexlegis.Run(t, func() L { return wrap(recording{t, &calls}) })
 	fmt.Printf("sequence %s: %s.\n", t.Name(), strings.Join(calls, " "))
-	if name := os.Getenv("SEQUENCE_FILE"); name != "" {
+	// A law that --law filters out runs no action. It must not overwrite the file of the selected law: with PARALLEL the two tests race.
+	if name := os.Getenv("SEQUENCE_FILE"); name != "" && len(calls) > 0 {
 		if err := os.WriteFile(name, []byte(strings.Join(calls, " ")), 0o600); err != nil {
 			t.Error(err)
 		}
